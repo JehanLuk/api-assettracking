@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funcionários - Controle de EPIs</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <main class="card largo">
+    <div class="topo">
+      <h1>Funcionários</h1>
+      <button id="sair">Sair</button>
+    </div>
+
+    <p>
+      <a href="dashboard.html">Dashboard</a> |
+      <strong>Funcionários</strong> |
+      <a href="epis.html">EPIs</a> |
+      <a href="deliveries.html">Entregas</a>
+    </p>
+
+    <p id="erro" class="erro"></p>
+
+    <h2>Novo funcionário</h2>
+    <form id="employee-form" class="grade">
+      <input id="registrationNumber" placeholder="Matrícula" required>
+      <input id="name" placeholder="Nome" required>
+      <input id="department" placeholder="Departamento" required>
+      <input id="position" placeholder="Cargo" required>
+      <button type="submit">Cadastrar</button>
+    </form>
+
+    <h2>Lista</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Matrícula</th>
+          <th>Nome</th>
+          <th>Departamento</th>
+          <th>Cargo</th>
+        </tr>
+      </thead>
+      <tbody id="tabela"></tbody>
+    </table>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/employees.js"></script>
+</body>
+</html>
