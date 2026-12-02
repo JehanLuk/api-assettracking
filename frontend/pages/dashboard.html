@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Controle de EPIs</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <main class="card largo">
+    <div class="topo">
+      <h1>Dashboard</h1>
+      <button id="sair">Sair</button>
+    </div>
+
+    <p>
+      <strong>Dashboard</strong> |
+      <a href="employees.html">Funcionários</a> |
+      <a href="epis.html">EPIs</a> |
+      <a href="deliveries.html">Entregas</a>
+    </p>
+
+    <h2>Visão geral</h2>
+    <p id="erro-dashboard" class="erro"></p>
+    <div id="dashboard"></div>
+
+    <h2>Resumo do estoque</h2>
+    <p id="erro-estoque" class="erro"></p>
+    <div id="estoque"></div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

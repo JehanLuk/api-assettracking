@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EPIs - Controle de EPIs</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <main class="card largo">
+    <div class="topo">
+      <h1>EPIs</h1>
+      <button id="sair">Sair</button>
+    </div>
+
+    <p>
+      <a href="dashboard.html">Dashboard</a> |
+      <a href="employees.html">Funcionários</a> |
+      <strong>EPIs</strong> |
+      <a href="deliveries.html">Entregas</a>
+    </p>
+
+    <p id="erro" class="erro"></p>
+
+    <h2>Novo tipo de EPI</h2>
+    <form id="tipo-form" class="grade">
+      <input id="tipo-name" placeholder="Nome (ex.: Capacete)" required>
+      <input id="tipo-description" placeholder="Descrição" required>
+      <button type="submit">Cadastrar tipo</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr><th>Nome</th><th>Descrição</th></tr>
+      </thead>
+      <tbody id="tabela-tipos"></tbody>
+    </table>
+
+    <h2>Novo item</h2>
+    <form id="item-form" class="grade">
+      <select id="epiTypeId" required></select>
+      <input id="uniqueCode" placeholder="Código único (ex.: CAP-001)" required>
+      <button type="submit">Cadastrar item</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr><th>Código</th><th>Tipo</th><th>Situação</th></tr>
+      </thead>
+      <tbody id="tabela-itens"></tbody>
+    </table>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/epis.js"></script>
+</body>
+</html>

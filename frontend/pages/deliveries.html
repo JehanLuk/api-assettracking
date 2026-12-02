@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entregas - Controle de EPIs</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <main class="card largo">
+    <div class="topo">
+      <h1>Entregas</h1>
+      <button id="sair">Sair</button>
+    </div>
+
+    <p>
+      <a href="dashboard.html">Dashboard</a> |
+      <a href="employees.html">Funcionários</a> |
+      <a href="epis.html">EPIs</a> |
+      <strong>Entregas</strong>
+    </p>
+
+    <p id="erro" class="erro"></p>
+
+    <h2>Nova entrega</h2>
+    <form id="entrega-form">
+      <label for="funcionario">Funcionário</label>
+      <select id="funcionario" required></select>
+
+      <label>Itens a entregar</label>
+      <div id="lista-itens" class="lista-itens"></div>
+
+      <button type="submit">Registrar entrega</button>
+    </form>
+
+    <h2>Devolução</h2>
+    <form id="devolucao-form">
+      <label for="item-devolvido">Item</label>
+      <select id="item-devolvido" required></select>
+
+      <label class="linha">
+        <input type="checkbox" id="disponivel" checked>
+        Pode voltar a ser usado
+      </label>
+
+      <label for="motivo">Motivo</label>
+      <input id="motivo" placeholder="Ex.: fim do turno, item danificado..." required>
+
+      <button type="submit">Registrar devolução</button>
+    </form>
+
+    <h2>Histórico de entregas</h2>
+    <table>
+      <thead>
+        <tr><th>Funcionário</th><th>Itens</th><th>Data</th></tr>
+      </thead>
+      <tbody id="tabela-entregas"></tbody>
+    </table>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/deliveries.js"></script>
+</body>
+</html>
