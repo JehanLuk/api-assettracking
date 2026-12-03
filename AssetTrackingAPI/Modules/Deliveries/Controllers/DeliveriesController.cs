@@ -12,9 +12,22 @@ namespace AssetTrackingAPI.Modules.Deliveries.Controllers;
 public class DeliveriesController(AssetContext db) : ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult> GetAll() =>
-        Ok(await db.Deliveries.AsNoTracking().Include(x => x.Employee).Include(x => x.ResponsibleUser)
-            .Include(x => x.Items).ThenInclude(x => x.EpiItem).OrderByDescending(x => x.DeliveryDate).ToListAsync());
+    public async Task<IActionResult> GetAll()
+    {
+        var deliveries = await db.Deliveries.AsNoTracking()
+            .OrderByDescending(x => x.DeliveryDate)
+            .Select(delivery => new DeliveryHistoryResponse(
+                delivery.Id,
+                delivery.EmployeeId,
+                delivery.Employee == null ? string.Empty : delivery.Employee.Name,
+                delivery.DeliveryDate,
+                delivery.Items.Select(item => new DeliveryHistoryItemResponse(
+                    item.EpiItemId,
+                    item.EpiItem == null ? string.Empty : item.EpiItem.UniqueCode)).ToList()))
+            .ToListAsync();
+
+        return Ok(deliveries);
+    }
 
     [HttpPost]
     [Authorize(Roles = "Administrator,WarehouseResponsible")]
@@ -69,3 +82,10 @@ public class DeliveriesController(AssetContext db) : ControllerBase
 
 public record DeliveryRequest(int EmployeeId, List<int> EpiItemIds);
 public record ReturnRequest(bool AvailableForUse, string? Reason);
+public record DeliveryHistoryResponse(
+    int Id,
+    int EmployeeId,
+    string EmployeeName,
+    DateTime DeliveryDate,
+    List<DeliveryHistoryItemResponse> EpiItems);
+public record DeliveryHistoryItemResponse(int Id, string UniqueCode);

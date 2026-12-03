@@ -3,16 +3,30 @@ using AssetTrackingAPI.Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using Npgsql;
 using System.Text;
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Kestrel para escutar em todas as interfaces (Docker)
+// Kestrel para escutar em todas as interfaces na porta da API.
 builder.WebHost.ConfigureKestrel(options =>
 {
     options.ListenAnyIP(8080);
 });
+
+const string databaseProvider = "PostgreSQL";
+var connectionString = builder.Configuration.GetConnectionString("psql")
+    ?? throw new InvalidOperationException("ConnectionStrings:psql não foi configurada.");
+var postgresPassword = builder.Configuration["PostgreSQL:Password"];
+if (postgresPassword is not null)
+{
+    var postgresConnection = new NpgsqlConnectionStringBuilder(connectionString)
+    {
+        Password = postgresPassword
+    };
+    connectionString = postgresConnection.ConnectionString;
+}
 
 var jwtKey = builder.Configuration["Jwt:Key"] ?? "AssetTrackingApi-Development-Key-Change-In-Production";
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "AssetTrackingAPI";
@@ -44,7 +58,7 @@ builder.Services.AddCors(options =>
 
 // Add services to the container
 builder.Services.AddDbContext<AssetContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("psql")));
+    options.UseNpgsql(connectionString));
 
 builder.Services.AddControllers().AddJsonOptions(options =>
     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
@@ -82,7 +96,8 @@ using (var scope = app.Services.CreateScope())
     catch (Exception exception)
     {
         app.Logger.LogWarning(exception,
-            "PostgreSQL indisponível. Configure ConnectionStrings:psql ou execute docker-compose antes de usar os endpoints.");
+            "Banco {DatabaseProvider} indisponível. Verifique a connection string configurada.",
+            databaseProvider);
     }
 }
 
@@ -90,10 +105,12 @@ using (var scope = app.Services.CreateScope())
 app.MapGet("/", () => Results.Redirect("/swagger"))
    .ExcludeFromDescription();
 
-app.MapGet("/health", () => Results.Ok(new
+app.MapGet("/health", async (AssetContext dbContext) =>
 {
-    status = "running",
-    database = "Configure ConnectionStrings:psql"
-}));
+    var databaseAvailable = await dbContext.Database.CanConnectAsync();
+    return databaseAvailable
+        ? Results.Ok(new { status = "running", database = databaseProvider })
+        : Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
+});
 
 app.Run();

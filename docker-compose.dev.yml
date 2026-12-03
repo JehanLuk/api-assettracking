@@ -15,6 +15,18 @@ services:
       postgres:
         condition: service_healthy
 
+  frontend:
+    container_name: asset_tracking_frontend
+    image: python:3.12-alpine
+    working_dir: /app
+    command: python -m http.server 5500 --bind 0.0.0.0
+    ports:
+      - "5500:5500"
+    volumes:
+      - ./frontend:/app:ro
+    depends_on:
+      - api
+
   postgres:
     image: postgres:latest
     container_name: postgres_db
